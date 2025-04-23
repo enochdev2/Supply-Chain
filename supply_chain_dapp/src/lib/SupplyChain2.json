@@ -1,0 +1,159 @@
+[
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "createBatch",
+      "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "uint256", "name": "_batchId", "type": "uint256" },
+        { "internalType": "string", "name": "_name", "type": "string" },
+        { "internalType": "string", "name": "_description", "type": "string" },
+        { "internalType": "string", "name": "_origin", "type": "string" },
+        { "internalType": "uint256", "name": "_creationDate", "type": "uint256" },
+        { "internalType": "uint256", "name": "_expiryDate", "type": "uint256" },
+        { "internalType": "uint256[]", "name": "_quantities", "type": "uint256[]" },
+        { "internalType": "string", "name": "_unit", "type": "string" },
+        { "internalType": "uint256", "name": "_price", "type": "uint256" }
+      ],
+      "name": "addProductsToBatch",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getAllBatchIds",
+      "outputs": [{ "internalType": "uint256[]", "name": "", "type": "uint256[]" }],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getAllProductIds",
+      "outputs": [{ "internalType": "uint256[]", "name": "", "type": "uint256[]" }],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [{ "internalType": "uint256", "name": "_batchId", "type": "uint256" }],
+      "name": "getProductIdsByBatch",
+      "outputs": [{ "internalType": "uint256[]", "name": "", "type": "uint256[]" }],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "uint256[]", "name": "_productIds", "type": "uint256[]" },
+        { "internalType": "address", "name": "_distributor", "type": "address" },
+        { "internalType": "uint256", "name": "_deliveryDate", "type": "uint256" }
+      ],
+      "name": "distributeProducts",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "uint256", "name": "_productId", "type": "uint256" },
+        { "internalType": "address", "name": "_distributor", "type": "address" },
+        { "internalType": "uint256", "name": "_deliveryDate", "type": "uint256" }
+      ],
+      "name": "distributesingleProduct",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "uint256", "name": "_productId", "type": "uint256" },
+        { "internalType": "address", "name": "_retailer", "type": "address" },
+        { "internalType": "uint256", "name": "_deliveryDate", "type": "uint256" }
+      ],
+      "name": "transferSingleToRetailer",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "uint256[]", "name": "_productIds", "type": "uint256[]" },
+        { "internalType": "address", "name": "_retailer", "type": "address" },
+        { "internalType": "uint256", "name": "_deliveryDate", "type": "uint256" }
+      ],
+      "name": "transferToRetailer",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": false, "internalType": "uint256", "name": "batchId", "type": "uint256" }
+      ],
+      "name": "CreateBatch",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": false, "internalType": "uint256", "name": "batchId", "type": "uint256" },
+        { "indexed": false, "internalType": "uint256", "name": "productId", "type": "uint256" }
+      ],
+      "name": "CreateProduct",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": false, "internalType": "address", "name": "distributor", "type": "address" },
+        { "indexed": false, "internalType": "address", "name": "retailer", "type": "address" },
+        { "indexed": false, "internalType": "uint256", "name": "price", "type": "uint256" },
+        { "indexed": false, "internalType": "uint256", "name": "quantity", "type": "uint256" },
+        { "indexed": false, "internalType": "uint256", "name": "deliveryDate", "type": "uint256" }
+      ],
+      "name": "TransferToRetailer",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": false, "internalType": "address", "name": "retailer", "type": "address" }
+      ],
+      "name": "RecordMovement",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": false, "internalType": "uint256", "name": "productId", "type": "uint256" }
+      ],
+      "name": "UpdateProductDetails",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": false, "internalType": "uint256", "name": "id", "type": "uint256" },
+        { "indexed": false, "internalType": "address", "name": "owner", "type": "address" }
+      ],
+      "name": "DistributeProduct",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": false, "internalType": "address", "name": "retailer", "type": "address" }
+      ],
+      "name": "SellToConsumer",
+      "type": "event"
+    }
+  ]
+  
